@@ -5,6 +5,31 @@ Todas as mudanças relevantes deste projeto são documentadas neste arquivo.
 O formato segue as recomendações do [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e o projeto utiliza [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.1.2] — 2026-12-11
+
+Integração do formulário de contato com o envio de e-mail pelo Mailtrap.
+
+### Adicionado
+
+- Mailable `App\Mail\ContactMessageReceived` com assunto dinâmico e `Reply-To`
+  preenchido com o e-mail de quem enviou o formulário.
+- Template HTML do e-mail em `resources/views/mail/contact-message.blade.php`.
+- Envio para o endereço configurado em `CONTACT_RECIPIENT_EMAIL`, com padrão
+  `diretor@ghpu.com.br`.
+- Configuração do mailer `mailtrap` e exemplo de variáveis no `.env.example`.
+- Teste garantindo que o e-mail é enviado ao destinatário correto.
+
+### Alterado
+
+- O formulário agora salva a mensagem e dispara a notificação por e-mail.
+- Falhas de envio são registradas no log sem interromper o atendimento; a
+  mensagem permanece salva em `contact_messages`.
+
+### Verificação
+
+- Envio de teste realizado com sucesso pelo Mailtrap para
+  `diretor@ghpu.com.br`.
+
 ## [0.1.1] — 2026-12-11
 
 Ajuste visual e de conteúdo: identidade em tons de azul, uso da logomarca real,

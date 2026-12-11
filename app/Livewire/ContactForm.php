@@ -2,7 +2,9 @@
 
 namespace App\Livewire;
 
+use App\Mail\ContactMessageReceived;
 use App\Models\ContactMessage;
+use Illuminate\Support\Facades\Mail;
 use Livewire\Component;
 
 class ContactForm extends Component
@@ -52,7 +54,7 @@ class ContactForm extends Component
 
         $this->validate();
 
-        ContactMessage::create([
+        $contact = ContactMessage::create([
             'name' => $this->name,
             'email' => $this->email,
             'phone' => $this->phone ?: null,
@@ -60,6 +62,13 @@ class ContactForm extends Component
             'message' => $this->message,
             'ip' => request()->ip(),
         ]);
+
+        try {
+            Mail::to(config('mail.contact_recipient'))
+                ->send(new ContactMessageReceived($contact));
+        } catch (\Throwable $exception) {
+            report($exception);
+        }
 
         $this->reset('name', 'email', 'phone', 'subject', 'message');
         $this->sent = true;

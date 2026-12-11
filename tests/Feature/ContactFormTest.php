@@ -3,8 +3,10 @@
 namespace Tests\Feature;
 
 use App\Livewire\ContactForm;
+use App\Mail\ContactMessageReceived;
 use App\Models\ContactMessage;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -14,6 +16,8 @@ class ContactFormTest extends TestCase
 
     public function test_contact_message_can_be_sent(): void
     {
+        Mail::fake();
+
         Livewire::test(ContactForm::class)
             ->set('name', 'Maria Silva')
             ->set('email', 'maria@example.com')
@@ -31,6 +35,11 @@ class ContactFormTest extends TestCase
             'email' => 'maria@example.com',
             'subject' => 'Informações sobre o sistema',
         ]);
+
+        Mail::assertSent(ContactMessageReceived::class, function (ContactMessageReceived $mail) {
+            return $mail->hasTo('diretor@ghpu.com.br')
+                && $mail->contact->email === 'maria@example.com';
+        });
     }
 
     public function test_required_fields_are_validated(): void

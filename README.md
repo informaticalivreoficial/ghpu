@@ -50,7 +50,27 @@ npm run build
 - `database/migrations/*_create_contact_messages_table.php` — tabela de atendimentos.
 
 As mensagens enviadas pelo formulário ficam armazenadas na tabela
-`contact_messages`. Envio de e-mail pode ser adicionado futuramente.
+`contact_messages` e também são enviadas por e-mail para o endereço definido em
+`CONTACT_RECIPIENT_EMAIL` (padrão: `diretor@ghpu.com.br`).
+
+## E-mail
+
+O envio usa o mailer `mailtrap` configurado em `config/mail.php`, apontando para
+o SMTP de envio do Mailtrap. Configure no `.env`:
+
+```env
+MAIL_MAILER=mailtrap
+MAIL_FROM_ADDRESS=suporte@informaticalivre.com.br
+MAILTRAP_HOST=live.smtp.mailtrap.io
+MAILTRAP_PORT=587
+MAILTRAP_USERNAME=api
+MAILTRAP_API_KEY=sua_api_key
+CONTACT_RECIPIENT_EMAIL=diretor@ghpu.com.br
+```
+
+O domínio de `MAIL_FROM_ADDRESS` precisa estar verificado no Mailtrap. Se o envio
+falhar, a mensagem continua salva em `contact_messages` e o erro é registrado no
+log.
 
 ## Identidade visual e SEO
 

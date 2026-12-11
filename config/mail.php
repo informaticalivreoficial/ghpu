@@ -45,6 +45,17 @@ return [
             'auth_mode' => null,
         ],
 
+        'mailtrap' => [
+            'transport' => 'smtp',
+            'host' => env('MAILTRAP_HOST') ?: 'live.smtp.mailtrap.io',
+            'port' => (int) env('MAILTRAP_PORT', 587),
+            'encryption' => env('MAILTRAP_ENCRYPTION') ?: 'tls',
+            'username' => env('MAILTRAP_USERNAME') ?: 'api',
+            'password' => env('MAILTRAP_PASSWORD') ?: env('MAILTRAP_API_KEY'),
+            'timeout' => (int) env('MAIL_TIMEOUT', 8),
+            'auth_mode' => null,
+        ],
+
         'ses' => [
             'transport' => 'ses',
         ],
@@ -95,6 +106,18 @@ return [
         'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
         'name' => env('MAIL_FROM_NAME', 'Example'),
     ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Contact Recipient
+    |--------------------------------------------------------------------------
+    |
+    | Address that receives the messages submitted through the website's
+    | contact form.
+    |
+    */
+
+    'contact_recipient' => env('CONTACT_RECIPIENT_EMAIL', 'diretor@ghpu.com.br'),
 
     /*
     |--------------------------------------------------------------------------
