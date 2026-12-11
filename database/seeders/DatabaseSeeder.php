@@ -8,18 +8,11 @@ class DatabaseSeeder extends Seeder
 {
     /**
      * Seed the application's database.
-     *
-     * @return void
      */
-    public function run()
+    public function run(): void
     {
         $this->call([
-            EstadosTableSeeder::class,
-            CidadesTableSeeder::class,
-            ConfigTableSeeder::class,
-            UsersTableSeeder::class,                        
-            CatPostsTableSeeder::class,
-            PostsTableSeeder::class,
+            UsersTableSeeder::class,
         ]);
     }
 }
