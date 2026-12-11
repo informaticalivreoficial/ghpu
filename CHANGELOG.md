@@ -1,0 +1,80 @@
+# Histórico de alterações
+
+Todas as mudanças relevantes deste projeto são documentadas neste arquivo.
+
+O formato segue as recomendações do [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
+e o projeto utiliza [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+## [0.1.0] — 2026-12-11
+
+Reformulação do projeto: remoção da área administrativa, troca do build do
+frontend e criação de uma página institucional única com formulário de
+atendimento.
+
+### Adicionado
+
+- Página institucional em `resources/views/home.blade.php`, com seções de
+  apresentação, recursos, sobre e contato.
+- Componente Livewire `App\Livewire\ContactForm` com validação em português,
+  estado de envio, botão de nova mensagem e proteção honeypot contra spam.
+- Model `ContactMessage` e migration `contact_messages` para armazenar os
+  atendimentos recebidos.
+- Tailwind CSS integrado ao Vite, com componentes utilitários reutilizáveis
+  (`btn-primary`, `field-input`, `field-label`, `field-error`).
+- Testes de feature para a página inicial e para o formulário de contato
+  (envio, validação, e-mail inválido e honeypot).
+- `CHANGELOG.md`, `README.md` atualizado e `.env.example` simplificado.
+
+### Alterado
+
+- Build do frontend migrado de Laravel Mix/Webpack para Vite.
+- Estilo da interface migrado de Bootstrap/AdminLTE para Tailwind CSS.
+- Laravel atualizado para rodar com PHP 8.3 no Sail.
+- `User` e a migration de usuários simplificados para o padrão do Laravel.
+- Seeder de usuários simplificado, usando `ADMIN_NOME`, `ADMIN_EMAIL` e
+  `ADMIN_PASS` do `.env`.
+- Configuração de testes alterada para SQLite em memória.
+- Rota `/` agora exibe o site institucional em vez de redirecionar para o login.
+
+### Removido
+
+- Área administrativa completa, incluindo controllers, requests, views, rotas e
+  assets do AdminLTE.
+- Módulos de blog, notícias, páginas, categorias, menus, empresas, ocorrências,
+  modelos, comentários, mensagens, permissões/perfis, configurações, sitemap,
+  analytics e envio de e-mails.
+- Models, services, repositories, helpers, mails, notifications e migrations
+  relacionados aos módulos removidos.
+- Dependências não utilizadas: AdminLTE, Spatie Permission, Spatie Analytics,
+  Spatie Sitemap, Maatwebsite Excel, Intervention Image, Goutte, QR Code,
+  Laravel UI, Sanctum, entre outras.
+- Assets legados em `public/backend`, `public/frontend`, `public/vendor`,
+  `public/js`, `public/css` e `public/mix-manifest.json`.
+- Vue, Vuex, SweetAlert e demais dependências do frontend antigo.
+- Views de autenticação e de erros publicadas, que referenciavam o AdminLTE.
+
+### Banco de dados
+
+- Banco recriado localmente com `php artisan migrate:fresh --seed`.
+- Migrations mantidas: `users`, `password_resets` e `contact_messages`.
+- Tabelas antigas do admin e dos módulos removidos não são mais criadas.
+
+### Notas de migração
+
+- Em um ambiente existente, execute `php artisan migrate:fresh --seed` para
+  aplicar o novo schema limpo. **Esse comando apaga todos os dados.**
+- O formulário de atendimento apenas grava as mensagens na tabela
+  `contact_messages`; nenhum e-mail é enviado nesta versão.
+- O usuário criado pelo seeder usa as variáveis `ADMIN_NOME`, `ADMIN_EMAIL` e
+  `ADMIN_PASS` (com valores padrão definidos no `.env.example`).
+
+### Histórico de commits
+
+| Commit | Descrição |
+| --- | --- |
+| `c6b0c30` | Atualiza runtime para PHP 8.3 e serviços locais |
+| `80946c9` | Adiciona Livewire 3 |
+| `dd23b6b` | Troca webpack.mix por Vite e configura Tailwind CSS |
+| `c3a5b05` | Remove área administrativa e módulos legados |
+| `a03ab39` | Cria página institucional com formulário de atendimento |
+| `9a8109e` | Adiciona testes da página inicial e do formulário |

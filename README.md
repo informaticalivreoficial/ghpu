@@ -1,29 +1,69 @@
+# GHPU
 
-# Sistema GHPU
+Site institucional do GHPU, com uma página única e um formulário de atendimento.
+O projeto está em reformulação: a área administrativa foi removida por enquanto e
+o banco mantém apenas o necessário para usuários e mensagens de contato.
 
-Sistema de gerenciamento de Colaboradores, Ocorrências para hotéis e pousadas.
+## Stack
 
+- [Laravel 10](https://laravel.com/)
+- [Livewire 3](https://livewire.laravel.com/)
+- [Tailwind CSS 3](https://tailwindcss.com/)
+- [Vite](https://vitejs.dev/)
+- MySQL/MariaDB
+- [Laravel Sail](https://laravel.com/docs/sail) para o ambiente local
 
-## Autores
+## Requisitos
 
-- [@infolivre](https://github.com/informaticalivreoficial)
+- PHP 8.3
+- Composer
+- Node.js 18+
+- Docker (para o Sail)
 
+## Instalação
 
-## Referência
+```bash
+cp .env.example .env
+composer install
+npm install
+./vendor/bin/sail up -d
+./vendor/bin/sail artisan key:generate
+./vendor/bin/sail artisan migrate --seed
+npm run dev
+```
 
- - [PHP Language](https://www.php.net/)
- - [Laravel Framework](https://laravel.com/)
- - [AdminLTE](https://adminlte.io/)
- - [Jquery](https://jquery.com/)
- - [Vuejs](https://vuejs.org/)
+A aplicação estará disponível em `http://localhost`.
 
+Para gerar os assets de produção:
+
+```bash
+npm run build
+```
+
+## Estrutura principal
+
+- `routes/web.php` — rota única do site (`/`).
+- `resources/views/home.blade.php` — página institucional.
+- `app/Livewire/ContactForm.php` — componente do formulário de atendimento.
+- `resources/views/livewire/contact-form.blade.php` — interface do formulário.
+- `app/Models/ContactMessage.php` — model das mensagens recebidas.
+- `database/migrations/*_create_contact_messages_table.php` — tabela de atendimentos.
+
+As mensagens enviadas pelo formulário ficam armazenadas na tabela
+`contact_messages`. Envio de e-mail pode ser adicionado futuramente.
+
+## Testes
+
+```bash
+./vendor/bin/sail artisan test
+```
+
+Os testes usam SQLite em memória.
+
+## Histórico de alterações
+
+Consulte o [CHANGELOG.md](CHANGELOG.md).
 
 ## Licença
 
 [MIT](https://choosealicense.com/licenses/mit/)
-
-
-## Suporte
-
-Para suporte, mande um email para suporte@informaticalivre.com.br ou entre em nosso canal do Discord.
-
