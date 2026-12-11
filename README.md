@@ -52,6 +52,13 @@ npm run build
 As mensagens enviadas pelo formulário ficam armazenadas na tabela
 `contact_messages`. Envio de e-mail pode ser adicionado futuramente.
 
+## Identidade visual e SEO
+
+- Logomarca, favicon e metaimg ficam em `storage/app/public/configuracoes`.
+- O acesso público depende do link simbólico criado por `php artisan storage:link`.
+- As metatags de SEO e os dados estruturados estão em `resources/views/home.blade.php`.
+- O botão “Acesso dos colaboradores” direciona para `https://sistema.ghpu.com.br`.
+
 ## Testes
 
 ```bash

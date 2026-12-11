@@ -5,6 +5,30 @@ Todas as mudanças relevantes deste projeto são documentadas neste arquivo.
 O formato segue as recomendações do [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e o projeto utiliza [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.1.1] — 2026-12-11
+
+Ajuste visual e de conteúdo: identidade em tons de azul, uso da logomarca real,
+metatags de SEO e layout reduzido a duas seções.
+
+### Adicionado
+
+- Logomarca oficial no cabeçalho, no card de apresentação e no rodapé.
+- Favicon e imagem de compartilhamento (metaimg) vindos de
+  `storage/app/public/configuracoes`.
+- Metatags de SEO: `title`, `description`, `robots`, `canonical`, Open Graph,
+  Twitter Card e dados estruturados JSON-LD (`Organization`).
+- Link “Acesso dos colaboradores” apontando para
+  `https://sistema.ghpu.com.br` no cabeçalho, na seção Sobre e no rodapé.
+
+### Alterado
+
+- Paleta verde substituída por tons de azul, alinhados à logomarca do GHPU.
+- Layout enxugado: removidas as seções de hero, recursos e apresentação do
+  sistema; permanecem apenas **Sobre** e **Contato**.
+- Textos ajustados para apresentar o grupo, não o software.
+- Testes da página inicial atualizados para cobrir logo, metaimg e link do
+  sistema.
+
 ## [0.1.0] — 2026-12-11
 
 Reformulação do projeto: remoção da área administrativa, troca do build do
