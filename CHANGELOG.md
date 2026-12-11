@@ -5,6 +5,36 @@ Todas as mudanças relevantes deste projeto são documentadas neste arquivo.
 O formato segue as recomendações do [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e o projeto utiliza [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.1.3] — 2026-12-11
+
+Organização dos assets de marca no Cloudflare R2.
+
+### Adicionado
+
+- Dependência `league/flysystem-aws-s3-v3` para o disco S3/R2.
+- `config/site.php` centralizando:
+  - disco dos assets;
+  - caminhos da logomarca, favicon e metaimg;
+  - URL do sistema dos colaboradores;
+  - e-mail de contato.
+- Variáveis `SITE_*`, `COLLABORATOR_SYSTEM_URL` e `CONTACT_EMAIL` no `.env.example`.
+
+### Alterado
+
+- A view institucional agora gera as URLs das imagens via
+  `Storage::disk(...)->url(...)`, usando o R2 quando configurado.
+- `config/filesystems.php` aceita `FILESYSTEM_DISK` e mantém compatibilidade com
+  `FILESYSTEM_DRIVER`.
+- E-mail exibido na página e no JSON-LD padronizado como
+  `diretor@ghpu.com.br`.
+- Testes fixam o disco `public` via `phpunit.xml` para não depender do R2.
+
+### Verificação
+
+- Arquivos localizados no R2 em `ghpu/configuracoes/...`.
+- URLs públicas respondendo **200** para logomarca, favicon e metaimg.
+- Página renderizando as três imagens pelo domínio `pub-*.r2.dev`.
+
 ## [0.1.2] — 2026-12-11
 
 Integração do formulário de contato com o envio de e-mail pelo Mailtrap.

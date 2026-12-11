@@ -1,20 +1,22 @@
 @php
-    $logoUrl = asset('storage/configuracoes/logomarca-ghpu-grupo-de-hoteis-e-pousadas-de-ubatuba.png');
-    $faviconUrl = asset('storage/configuracoes/favivon-ghpu-grupo-de-hoteis-e-pousadas-de-ubatuba.png');
-    $metaImageUrl = asset('storage/configuracoes/metaimg-ghpu-grupo-de-hoteis-e-pousadas-de-ubatuba.png');
-    $sistemaUrl = 'https://sistema.ghpu.com.br';
+    $assets = \Illuminate\Support\Facades\Storage::disk(config('site.assets_disk') ?: config('filesystems.default'));
+    $logoUrl = $assets->url(config('site.logo'));
+    $faviconUrl = $assets->url(config('site.favicon'));
+    $metaImageUrl = $assets->url(config('site.meta_image'));
+    $sistemaUrl = config('site.system_url');
+    $contactEmail = config('site.contact_email');
     $siteUrl = url('/');
-    $siteName = 'GHPU — Grupo de Hotéis e Pousadas de Ubatuba';
-    $siteDescription = 'Site oficial do GHPU — Grupo de Hotéis e Pousadas de Ubatuba. Canal de atendimento do grupo e acesso dos colaboradores ao sistema.';
+    $siteName = config('site.name');
+    $siteDescription = config('site.description');
     $organizationSchema = [
         '@context' => 'https://schema.org',
         '@type' => 'Organization',
-        'name' => 'GHPU — Grupo de Hotéis e Pousadas de Ubatuba',
+        'name' => $siteName,
         'alternateName' => 'GHPU',
         'url' => $siteUrl,
         'logo' => $logoUrl,
         'image' => $metaImageUrl,
-        'email' => 'contato@ghpu.com.br',
+        'email' => $contactEmail,
         'address' => [
             '@type' => 'PostalAddress',
             'addressLocality' => 'Ubatuba',
@@ -24,7 +26,7 @@
         'contactPoint' => [
             '@type' => 'ContactPoint',
             'contactType' => 'customer service',
-            'email' => 'contato@ghpu.com.br',
+            'email' => $contactEmail,
             'availableLanguage' => 'Portuguese',
         ],
     ];
@@ -173,7 +175,7 @@
                             <div>
                                 <dt class="text-sm font-semibold text-slate-900">E-mail</dt>
                                 <dd class="mt-1 text-sm text-slate-600">
-                                    <a href="mailto:contato@ghpu.com.br" class="transition hover:text-brand-700">contato@ghpu.com.br</a>
+                                    <a href="mailto:{{ $contactEmail }}" class="transition hover:text-brand-700">{{ $contactEmail }}</a>
                                 </dd>
                             </div>
                         </div>

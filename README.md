@@ -72,12 +72,48 @@ O domínio de `MAIL_FROM_ADDRESS` precisa estar verificado no Mailtrap. Se o env
 falhar, a mensagem continua salva em `contact_messages` e o erro é registrado no
 log.
 
-## Identidade visual e SEO
+## Assets no Cloudflare R2
 
-- Logomarca, favicon e metaimg ficam em `storage/app/public/configuracoes`.
-- O acesso público depende do link simbólico criado por `php artisan storage:link`.
-- As metatags de SEO e os dados estruturados estão em `resources/views/home.blade.php`.
-- O botão “Acesso dos colaboradores” direciona para `https://sistema.ghpu.com.br`.
+A logomarca, o favicon e a metaimg ficam no bucket público do R2, dentro da
+subpasta definida em `R2_ROOT` (por exemplo `ghpu/configuracoes/...`).
+
+- O disco `r2` está em `config/filesystems.php` e usa
+  `league/flysystem-aws-s3-v3`.
+- `config/site.php` centraliza os caminhos dos assets, o disco utilizado, o link
+  do sistema e o e-mail de contato.
+- A view resolve as URLs com `Storage::disk(...)->url(...)`, então as imagens são
+  servidas pelo domínio público do R2 (`R2_URL`).
+
+Variáveis principais:
+
+```env
+FILESYSTEM_DISK=r2
+SITE_ASSETS_DISK=r2
+
+R2_ACCOUNT_ID=
+R2_ACCESS_KEY_ID=
+R2_SECRET_ACCESS_KEY=
+R2_BUCKET=
+R2_URL=https://pub-xxxxxxxx.r2.dev
+R2_ROOT=ghpu
+R2_REGION=auto
+R2_ENDPOINT=
+R2_USE_PATH_STYLE_ENDPOINT=false
+
+SITE_LOGO_PATH=configuracoes/logomarca-ghpu-grupo-de-hoteis-e-pousadas-de-ubatuba.png
+SITE_FAVICON_PATH=configuracoes/favivon-ghpu-grupo-de-hoteis-e-pousadas-de-ubatuba.png
+SITE_META_IMAGE_PATH=configuracoes/metaimg-ghpu-grupo-de-hoteis-e-pousadas-de-ubatuba.png
+COLLABORATOR_SYSTEM_URL=https://sistema.ghpu.com.br
+CONTACT_EMAIL=diretor@ghpu.com.br
+```
+
+Para desenvolvimento local sem R2, use `FILESYSTEM_DISK=public` e mantenha os
+arquivos em `storage/app/public/configuracoes` com `php artisan storage:link`.
+
+## SEO
+
+As metatags, Open Graph, Twitter Card e dados estruturados JSON-LD estão em
+`resources/views/home.blade.php`.
 
 ## Testes
 
